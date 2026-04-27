@@ -1,0 +1,50 @@
+---
+title: "STAT 301 Project"
+author: "Mike Slathar"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+library(car)
+```
+
+
+## Testing if social media platform and gender either interact or one/both have an effect on daily social media hours 
+```{r}
+teen=Teen_Mental_Health_Dataset
+
+mediamodel<- lm(teen$academic_performance~teen$anxiety_level_cat+teen$stress_level_cat+teen$anxiety_level_cat*teen$stress_level_cat)
+Anova(mediamodel, type="II")
+
+interaction.plot(teen$anxiety_level_cat, teen$stress_level_cat, teen$academic_performance, fun = mean)
+```
+
+## Changing stress level into a categorical variable with 2 levels
+```{r}
+Teen_Mental_Health_Dataset$stress_level_cat= cut(
+  Teen_Mental_Health_Dataset$stress_level,
+  breaks = c(-Inf, 5, Inf),
+  labels = c("low", "high")
+)
+
+Teen_Mental_Health_Dataset$stress_level_cat = factor(Teen_Mental_Health_Dataset$stress_level_cat, levels = c("low", "high"), ordered = TRUE)
+```
+
+## Changing anxiety levels into a categorical variable with two levels
+```{r}
+Teen_Mental_Health_Dataset$anxiety_level_cat= cut(
+  Teen_Mental_Health_Dataset$anxiety_level,
+  breaks = c(-Inf, 5, Inf),
+  labels = c("low", "high")
+)
+
+Teen_Mental_Health_Dataset$anxiety_level_cat = factor(Teen_Mental_Health_Dataset$anxiety_level_cat, levels = c("low", "high"), ordered = TRUE)
+```
+
+
